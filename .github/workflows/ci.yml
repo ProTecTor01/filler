@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: docker build -t filler .
+      - name: Smoke-test game engine and player
+        run: >-
+          docker run --rm filler
+          ./game_engine -f maps/map00
+          -p1 solution/filler -p2 robots/wall_e
+          -s 1001 -q

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filler Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">FILLER / MATCH VIEWER</p>
+        <h1>Визуализатор поля</h1>
+        <p class="subtitle">Загрузите или вставьте протокол game_engine и просмотрите матч по ходам.</p>
+      </div>
+      <label class="upload">
+        <input id="file" type="file" accept=".txt,.log">
+        Загрузить лог
+      </label>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel">
+        <label for="transcript">Протокол или карта</label>
+        <textarea id="transcript" spellcheck="false" placeholder="Anfield 20 15:&#10;    0123...&#10;000 ...."></textarea>
+        <button id="parse" class="primary">Показать поле</button>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div class="legend">
+          <span><i class="p1"></i> Игрок 1</span>
+          <span><i class="p2"></i> Игрок 2</span>
+          <span><i class="recent"></i> Последний ход</span>
+        </div>
+      </aside>
+
+      <section class="viewer">
+        <div class="stats">
+          <span>Ход <strong id="turn">0 / 0</strong></span>
+          <span>@ <strong id="score1">0</strong></span>
+          <span>$ <strong id="score2">0</strong></span>
+          <span>Поле <strong id="dimensions">—</strong></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="board" width="700" height="500" aria-label="Игровое поле Filler"></canvas>
+        </div>
+        <div class="controls">
+          <button id="first" title="Первый ход">|◀</button>
+          <button id="previous" title="Предыдущий ход">◀</button>
+          <button id="play" class="play" title="Воспроизвести">▶</button>
+          <button id="next" title="Следующий ход">▶</button>
+          <button id="last" title="Последний ход">▶|</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

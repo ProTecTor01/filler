@@ -1,0 +1,14 @@
+* text=auto
+
+*.cjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.ts text eol=lf
+Dockerfile text eol=lf
+Makefile text eol=lf
+filler text eol=lf
+
+docker_image/linux_game_engine binary
+docker_image/linux_robots/* binary
