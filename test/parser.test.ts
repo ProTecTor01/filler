@@ -39,6 +39,15 @@ test('потоковый парсер возвращает ход только �
     assert.equal(parser.push(line), undefined);
   }
   assert.notEqual(parser.push(lines.at(-1)!), undefined);
+  assert.doesNotThrow(() => parser.finish());
+});
+
+test('парсер обнаруживает незавершённый ввод при закрытии потока', () => {
+  const parser = new ProtocolParser();
+  parser.push('$$$ exec p1 : [./filler]');
+  parser.push('Anfield 3 2:');
+  parser.push('000 .@.');
+  assert.throws(() => parser.finish(), /фигуры/);
 });
 
 test('поддерживается альтернативное имя поля Plateau', () => {

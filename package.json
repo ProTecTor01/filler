@@ -11,6 +11,7 @@
     "start": "node dist/src/cli.js",
     "test": "npm run build && node scripts/run-tests.cjs",
     "visualizer": "node scripts/serve-visualizer.cjs",
+    "audit:games": "docker build -t filler . && docker run --rm filler node scripts/audit-games.cjs",
     "check": "npm run lint && npm test"
   },
   "engines": {

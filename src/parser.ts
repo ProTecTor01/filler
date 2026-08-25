@@ -49,6 +49,7 @@ export class ProtocolParser {
   private pieceHeight = 0;
   private pieceRows: string[] = [];
   private playerNumber?: 1 | 2;
+  private completedTurns = 0;
 
   public get player(): 1 | 2 | undefined {
     return this.playerNumber;
@@ -105,11 +106,27 @@ export class ProtocolParser {
         };
         const piece = createPiece(this.pieceWidth, this.pieceHeight, this.pieceRows);
         this.state = 'header';
+        this.completedTurns += 1;
         return { board, piece };
       }
     }
 
     return undefined;
+  }
+
+  public finish(): void {
+    if (this.playerNumber === undefined) {
+      throw new Error('Номер игрока не получен');
+    }
+    if (this.state === 'board') {
+      throw new Error('Ввод завершён до получения фигуры');
+    }
+    if (this.state === 'piece') {
+      throw new Error('Ввод завершён до получения всех строк фигуры');
+    }
+    if (this.completedTurns === 0) {
+      throw new Error('Не получено ни одного полного хода');
+    }
   }
 }
 
@@ -119,6 +136,7 @@ export function parseTurn(input: string): { player: 1 | 2; turn: Turn } {
   for (const line of input.split(/\n/)) {
     turn = parser.push(line) ?? turn;
   }
+  parser.finish();
   if (parser.player === undefined || turn === undefined) {
     throw new Error('Во входе отсутствуют игрок, поле или фигура');
   }
