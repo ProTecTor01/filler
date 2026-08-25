@@ -2,4 +2,11 @@
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+# game_engine captures a player's stderr. In an interactive visualization run,
+# write diagnostics directly to the controlling terminal so they stay visible.
+if [ "${FILLER_VISUALIZE:-0}" = "1" ] && [ -w /dev/tty ]; then
+  exec node "$SCRIPT_DIR/dist/src/cli.js" "$@" 2>/dev/tty
+fi
+
 exec node "$SCRIPT_DIR/dist/src/cli.js"
