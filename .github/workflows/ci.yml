@@ -9,12 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run check
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: chmod +x docker_image/linux_game_engine docker_image/linux_robots/*
+      - run: cargo test --all-targets
       - run: docker build -t filler .
       - name: Smoke-test game engine and player
         run: >-

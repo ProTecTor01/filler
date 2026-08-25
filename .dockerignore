@@ -1,7 +1,5 @@
 .git
 .github
-dist
-node_modules
-coverage
+target
 *.log
 filler__ts.md

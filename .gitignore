@@ -1,6 +1,7 @@
+target/
+# Старые локальные артефакты прежней реализации; в Rust-сборке не используются.
 node_modules/
 dist/
-coverage/
 *.log
 .DS_Store
 .env

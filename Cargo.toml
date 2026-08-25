@@ -1,0 +1,23 @@
+[package]
+name = "filler"
+version = "1.0.0"
+edition = "2021"
+default-run = "filler"
+description = "Стратегический игрок для алгоритмической игры Filler"
+
+[lib]
+name = "filler"
+path = "src/lib.rs"
+
+[[bin]]
+name = "filler"
+path = "src/main.rs"
+
+[[bin]]
+name = "visualizer"
+path = "src/bin/visualizer.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -1,20 +1,25 @@
-.PHONY: all build test lint check clean
+.PHONY: all build test lint check audit visualizer clean
 
 all: build
 
 build:
-	npm ci
-	npm run build
-	chmod +x filler
+	cargo build --release --bin filler
 
 test:
-	npm test
+	cargo test --all-targets
 
 lint:
-	npm run lint
+	cargo fmt --all -- --check
+	cargo clippy --all-targets -- -D warnings
 
-check:
-	npm run check
+check: lint test
+
+audit:
+	docker build -t filler .
+	docker run --rm filler ./scripts/audit-games.sh
+
+visualizer:
+	cargo run --bin visualizer
 
 clean:
-	npm run clean
+	cargo clean
