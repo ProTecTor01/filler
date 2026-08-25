@@ -12,14 +12,30 @@
 
 ## Быстрый старт
 
+### Windows PowerShell
+
+```powershell
+npm ci
+npm run build
+npm run check
+```
+
+Команда `chmod` в PowerShell не используется. После сборки точка входа игрока доступна как `npm start` или `./filler.cmd`, однако при самостоятельном запуске она будет ожидать протокол `game_engine` через `stdin`. Полноценный матч запускается через Docker:
+
+```powershell
+docker build -t filler .
+docker run --rm -it filler ./game_engine -f maps/map00 -p1 solution/filler -p2 robots/wall_e
+```
+
+### Linux и macOS
+
 ```bash
 npm ci
 npm run build
 chmod +x filler
-./filler
 ```
 
-При обычном запуске игрок ожидает протокол `game_engine` через `stdin`. Для разработки доступны команды:
+Скрипт `./filler` также предназначен для запуска движком и без входных данных ожидает их в `stdin`. Для разработки доступны команды:
 
 ```bash
 npm run build     # компиляция TypeScript в dist/
